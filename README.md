@@ -2,6 +2,8 @@
 
 WISTA is a **taxonomy, dataset, and classifier for studying the topics of Wikipedia images** within and across languages.
 
+[Try WISTA in Google Colab](https://colab.research.google.com/github/JohnsHopkinsHCI/WISTAClassifier/blob/main/demo.ipynb) · [Download data and model weights](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases)
+
 ## What this is
 
 An article about Paris might include a street map, a photograph of the Eiffel Tower, and a portrait of a mayor. The article topic is the same in all three cases. WISTA lets you study which visual topics appear in the illustrations, from **Maps** to **People**.
@@ -35,7 +37,7 @@ cd WISTAClassifier
 python query.py --topics
 ```
 
-The taxonomy, human judgments, and training labels come with the repository. The examples below require separate files in `assets/`. Check [GitHub Releases](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases) for availability. Once the files are published, `fetch.py` downloads and verifies the files you select.
+The taxonomy, human judgments, and training labels come with the repository. The examples below require separate files in `assets/`. `fetch.py` downloads the files you select from [GitHub Releases](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases) and verifies their checksums. See the release notes for the number of predictions in each version.
 
 ## Search existing predictions
 

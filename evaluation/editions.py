@@ -7,8 +7,6 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = json.loads((ROOT / 'taxonomy/labels.json').read_text())
-# Distinct eligible Commons files in the September 2026 frame, before matching.
-FRAME_SIZE = 16_180_131
 
 
 def save(path, columns, rows):
@@ -29,7 +27,6 @@ def main():
         con.read_parquet(str(ROOT / f'assets/{name}.parquet')).create_view(name)
     con.execute("""CREATE TEMP TABLE matched AS SELECT image_id, labels, editions
         FROM predictions WHERE repository='commons' AND len(editions)>0""")
-    p = con.sql('SELECT count(*) FROM matched').fetchone()[0] / FRAME_SIZE
     a = con.sql("""
         WITH counts AS (SELECT unnest(editions) AS edition, labels FROM matched),
         totals AS (SELECT edition, count(*) AS n FROM counts GROUP BY edition),
@@ -50,7 +47,7 @@ def main():
         FROM articles a LEFT JOIN predictions p
           ON p.repository='commons' AND p.filename=a.filename AND len(p.editions)>0""")
     con.execute(f"""CREATE TEMP TABLE profiles AS
-        SELECT edition, qid, count(*)::UTINYINT AS n, list(image_id) AS ids, {checks}
+        SELECT edition, qid, count(*)::UTINYINT AS n, {checks}
         FROM (SELECT edition,qid,image_id FROM links
               WINDOW item AS (PARTITION BY edition,qid)
               QUALIFY count(*) OVER item <= 3
@@ -58,11 +55,10 @@ def main():
         JOIN matched USING(image_id) GROUP BY edition,qid""")
     con.execute("DROP TABLE links")
     con.execute("DROP TABLE matched")
-    # Use the same inverse inclusion weights as the paper. Shared files count once.
-    diffs = ', '.join(f"sum(w*(a.c{i}/a.n-b.c{i}/b.n))/sum(w)" for i in range(len(LABELS)))
+    # Each matched item counts once within its pair of editions.
+    diffs = ', '.join(f"avg(a.c{i}/a.n-b.c{i}/b.n)" for i in range(len(LABELS)))
     pairs = con.sql(f"""SELECT a.edition, b.edition, {diffs}
         FROM profiles a JOIN profiles b ON a.qid=b.qid AND a.edition<b.edition
-        CROSS JOIN LATERAL (SELECT pow({p}, -cast(list_unique(list_concat(a.ids,b.ids)) AS INT)) AS w)
         WHERE a.n+b.n<=4 GROUP BY a.edition,b.edition""").fetchall()
     assert len(pairs) == 190
     rows = []
