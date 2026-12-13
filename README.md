@@ -1,63 +1,82 @@
 # WISTA · Wikipedia Image Semantic Topic Annotator
 
-Find maps in French Wikipedia, compare the illustrations of Paris across language editions, or classify new images. WISTA uses only the image to assign topics from a taxonomy of four roots and 20 leaves.
+WISTA is a **taxonomy, dataset, and classifier for studying the topics of Wikipedia images** within and across languages.
 
-[Topic definitions](taxonomy/taxonomy.md) · [Labeling prompt](taxonomy/prompt.txt) · [Per-class performance](evaluation/per_class.csv) · [Data dictionary](DATA.md)
+## What this is
 
-The collection covers **10.4M distinct images** from 21.2M page–image pairs across the 20 largest Wikipedia editions in April 2026. The September article index links **18,422,072 articles** to Commons files across 20 editions. The two snapshots use different [edition lists](DATA.md).
+An article about Paris might include a street map, a photograph of the Eiffel Tower, and a portrait of a mayor. The article topic is the same in all three cases. WISTA lets you study which visual topics appear in the illustrations, from **Maps** to **People**.
 
-## Start with the predictions
+- [Explore the labels](#labels) to see how WISTA groups images using topics drawn from Wikimedia Commons categories.
+- [Search existing predictions](#search-existing-predictions) to find images by topic or see which articles use them. You can do this without running the classifier.
+- [Classify new images](#classify-new-images) from Wikipedia or your own collection. The classifier uses only the image and needs no caption or article text.
 
-Run the examples from the repository root with Python 3.11 or 3.12. You can search the data without installing PyTorch or downloading images.
+## Labels
+
+WISTA has four broad topics (roots) and 20 more specific topics (leaves). **Logos & Symbols** counts as both because it has no subtopics.
+
+| Root | Leaves |
+| --- | --- |
+| **STEM** | Mathematics & Physics · Chemistry · Biology & Health · Animals · Plants · Earth Science & Environment · Space & Astronomy · Technology & Engineering |
+| **Places** | Architecture, Monuments & Built Environment · Landscapes & Nature Scenes · Maps |
+| **Society & Culture** | People · Politics & Government · Sports · History · Visual Arts · Entertainment · Music · Food & Drink · Religion & Mythology |
+| **Logos & Symbols** | This root also counts as a leaf. |
+
+Images can have several labels or none. A map of Paris might receive `Places` and `Places::Maps`. The labels describe the main visual topics of the image. They do not identify Paris, individual landmarks, or people by name.
+
+[Label definitions](taxonomy/taxonomy.md) · [Labeling prompt](taxonomy/prompt.txt) · [Performance by label](evaluation/per_class.csv)
+
+## Getting started
+
+Use Python 3.11 or 3.12. To print the exact label names, run these commands. This step requires no additional packages or data files.
+
+```bash
+git clone https://github.com/JohnsHopkinsHCI/WISTAClassifier.git
+cd WISTAClassifier
+python query.py --topics
+```
+
+The taxonomy, human judgments, and training labels come with the repository. The examples below require separate files in `assets/`. Check [GitHub Releases](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases) for availability. Once the files are published, `fetch.py` downloads and verifies the files you select.
+
+## Search existing predictions
+
+The collection covers **10.4M distinct images** used across the 20 largest Wikipedia editions in April 2026. The article index links Commons images to **18,422,072 articles** in September 2026. The two snapshots cover different [sets of editions](DATA.md).
+
+### Find maps used on French Wikipedia
 
 ```bash
 python -m pip install "duckdb>=1.4,<2"
 python fetch.py predictions
-python query.py --topics
-python query.py --topic Maps --edition fr --limit 10
+python query.py --topic Maps --edition fr --limit 10 > maps.csv
 ```
 
-The CSV output includes links to the original file pages. Use a full path such as `Places::Maps` or just the leaf name. To see which articles use the images, add the article table.
+Open `maps.csv` to see ten matching files, their labels, the editions that use them, and links to the original file pages. Replace `Maps` with another label from the table and `fr` with another edition code.
+
+### Compare illustrations of Paris across languages
+
+Add the article index to the predictions you downloaded above. [Q90](https://www.wikidata.org/wiki/Q90) is the Wikidata identifier for Paris. It connects articles about the city across languages.
 
 ```bash
 python fetch.py articles
-python query.py --qid Q90 --limit 100 > paris.csv
-python query.py --articles --topic Maps --edition vi --limit 0 > vietnamese_maps.csv
+python query.py --qid Q90 --limit 0 > paris.csv
 ```
 
-Q90 identifies Paris on Wikidata. The second example returns every matching Vietnamese article–image link. The default limit is 20. Results are unranked.
+Each row in `paris.csv` pairs an article with one image. Group rows by `edition` to compare topics, or by `filename` to see where the same image appears. Use `--limit 0` for all matches. The default is 20.
 
-| Download | Contents |
-| --- | --- |
-| [predictions.parquet](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases/download/v0.1.0/predictions.parquet) | Predicted topics and edition codes for the 10.4M-image collection |
-| [articles.parquet](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases/download/v0.1.0/articles.parquet) | 731 MB · 50,471,938 article–image links, with Commons filenames, article titles and Wikidata IDs |
-| [wista.safetensors.zst](https://github.com/JohnsHopkinsHCI/WISTAClassifier/releases/download/v0.1.0/wista.safetensors.zst) | 1.58 GB · Complete classifier including the frozen vision encoder |
-
-`fetch.py` saves files under `assets/` and checks SHA-256 digests. It reads the predictions digest from GitHub and the [article and model digests](SHA256SUMS) from this repository. Run `python fetch.py all` for all three files. If you already have them, use `python fetch.py all --verify-only`.
-
-For custom analyses, read the compressed Parquet files directly. For example, this DuckDB query counts distinct articles illustrated with maps in each edition.
-
-```sql
-SELECT edition, count(DISTINCT title) AS articles_with_maps
-FROM 'assets/articles.parquet' a
-JOIN 'assets/predictions.parquet' p
-  ON p.repository = 'commons' AND p.filename = a.filename
-WHERE list_contains(labels, 'Places::Maps')
-GROUP BY edition
-ORDER BY articles_with_maps DESC;
-```
+See the [data dictionary](DATA.md) for table columns, coverage, and examples of how to join the two files in SQL.
 
 ## Classify new images
+
+Replace `photo.jpg` with the path to your image. This example needs only the model weights (1.58 GB).
 
 ```bash
 python -m pip install -r requirements.txt
 python fetch.py model
-python predict.py photo.jpg map.png > predictions.jsonl
+python predict.py photo.jpg > predictions.jsonl
 ```
 
-Replace the filenames with local images. Render SVGs to PNG first. CPU is the default. Use `--device cuda` or `--device mps` for acceleration. The first run decompresses the weights into `.cache/` and needs about 1.7 GB of extra disk space. Inference runs offline.
+Pass several filenames to classify multiple images. Render SVGs to PNG first. CPU is the default. Use `--device cuda` or `--device mps` for acceleration. The first run decompresses the weights into `.cache/` and needs about 1.7 GB of extra disk space. Inference runs offline.
 
-Each output line contains the input path, selected labels and all 24 probabilities. In Python, load the model once for multiple batches.
+Each line in `predictions.jsonl` contains the input path, selected labels and all 24 probabilities. In Python, load the model once for multiple batches.
 
 ```python
 from PIL import Image
@@ -71,9 +90,7 @@ print(result["predicted_labels"])
 
 The classifier first applies the [threshold](model/thresholds.json) for each topic. It then adds the root of every predicted leaf. For example, selecting `Places::Maps` also selects `Places`, even if its score is below threshold. A root can appear on its own. The probabilities are the original model scores.
 
-## What the labels mean
-
-The [taxonomy](taxonomy/taxonomy.json) describes the main visible subjects of an image. Several labels can apply, or none. An image of a hospital ward, for example, can be about **Biology & Health**. The label does not identify specific objects or people. An image's topics may differ from the topic of the article that uses it.
+## Evaluation
 
 On 310 randomly sampled images labeled by independent annotators, WISTA achieved the following scores.
 
