@@ -7,8 +7,8 @@ import tempfile
 from PIL import Image
 from safetensors.torch import load_file
 import torch
-from transformers import AutoConfig, AutoImageProcessor, SiglipVisionModel
-from transformers.modeling_utils import no_init_weights
+from transformers import SiglipVisionConfig, SiglipImageProcessorPil, SiglipVisionModel
+from transformers.initialization import no_init_weights
 import zstandard
 from hierarchy import classify
 
@@ -40,11 +40,10 @@ class Wista(torch.nn.Module):
         super().__init__()
         self.labels = json.loads((ROOT / "taxonomy/labels.json").read_text())
         self.thresholds = json.loads((MODEL / "thresholds.json").read_text())
-        self.processor = AutoImageProcessor.from_pretrained(
-            MODEL, local_files_only=True, use_fast=False)
-        config = AutoConfig.from_pretrained(MODEL, local_files_only=True).vision_config
+        self.processor = SiglipImageProcessorPil.from_pretrained(MODEL, local_files_only=True)
+        config = SiglipVisionConfig(**json.loads((MODEL / "config.json").read_text())["vision_config"])
         with no_init_weights():
-            self.backbone = SiglipVisionModel(config).vision_model
+            self.backbone = SiglipVisionModel(config)
             self.classifier = torch.nn.Linear(config.hidden_size, len(self.labels))
         self.load_state_dict(load_file(str(weights())), strict=True, assign=True)
         self.eval()

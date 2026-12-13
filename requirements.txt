@@ -1,5 +1,5 @@
 torch>=2.6,<3
-transformers==4.55.0
+transformers==5.27.1
 Pillow>=10
 safetensors>=0.5
 zstandard>=0.22

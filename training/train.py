@@ -196,7 +196,7 @@ def load_examples() -> tuple[list[Example], list[str]]:
 
 
 def load_processor():
-    processor = AutoImageProcessor.from_pretrained(CONFIG["model_name"])
+    processor = AutoImageProcessor.from_pretrained(CONFIG["model_name"], backend="pil")
     size = int(CONFIG["image_size"])
     processor.size = {"height": size, "width": size}
     if getattr(processor, "crop_size", None) is not None:
