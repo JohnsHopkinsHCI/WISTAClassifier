@@ -1,0 +1,8 @@
+/assets/
+/.cache/
+/training/images/
+/training/cache/
+/training/outputs/
+__pycache__/
+.venv/
+.DS_Store

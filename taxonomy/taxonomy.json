@@ -1,0 +1,29 @@
+{
+  "STEM": [
+    "Mathematics & Physics",
+    "Chemistry",
+    "Biology & Health",
+    "Animals",
+    "Plants",
+    "Earth Science & Environment",
+    "Space & Astronomy",
+    "Technology & Engineering"
+  ],
+  "Places": [
+    "Architecture, Monuments & Built Environment",
+    "Landscapes & Nature Scenes",
+    "Maps"
+  ],
+  "Society & Culture": [
+    "People",
+    "Politics & Government",
+    "Sports",
+    "History",
+    "Visual Arts",
+    "Entertainment",
+    "Music",
+    "Food & Drink",
+    "Religion & Mythology"
+  ],
+  "Logos & Symbols": []
+}

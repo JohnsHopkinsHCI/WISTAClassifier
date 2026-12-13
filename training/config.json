@@ -1,0 +1,33 @@
+{
+  "model_name": "google/siglip2-so400m-patch14-384",
+  "image_size": 384,
+  "feature_batch_size": 64,
+  "feature_shard_size": 2048,
+  "head_batch_size": 64,
+  "selection_max_epochs": 50,
+  "selection_min_epochs": 8,
+  "early_stopping_patience": 10,
+  "minimum_improvement": 0.0001,
+  "selection_metric": "f1_macro",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.01,
+  "lr_scheduler_factor": 0.3,
+  "lr_scheduler_patience": 3,
+  "minimum_learning_rate": 1e-06,
+  "validation_fraction": 0.1,
+  "num_workers": 2,
+  "seed": 42,
+  "image_dir": "training/images",
+  "cache_root": "training/cache",
+  "datasets": {
+    "gpt": {
+      "display_name": "GPT-5.4 visual taxonomy",
+      "run_name": "wista",
+      "labels_jsonl": "training/labels.jsonl.gz",
+      "local_labels_jsonl": "labels.jsonl.gz",
+      "expected_rows": 94264,
+      "minimum_matched_images": 94000,
+      "output_subdirectory": "gpt_final_siglip2_so400m_384"
+    }
+  }
+}

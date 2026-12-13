@@ -1,0 +1,49 @@
+sample,label,support,predicted,precision,recall,f1,f1_low95,f1_high95
+random_310,STEM,57,83,0.674699,0.982456,0.8,0.72,0.866667
+random_310,STEM::Mathematics & Physics,4,4,0.75,0.75,0.75,0.0,1.0
+random_310,STEM::Chemistry,4,3,1.0,0.75,0.857143,0.0,1.0
+random_310,STEM::Biology & Health,3,4,0.75,1.0,0.857143,0.0,1.0
+random_310,STEM::Animals,10,11,0.818182,0.9,0.857143,0.631579,1.0
+random_310,STEM::Plants,2,3,0.666667,1.0,0.8,0.0,1.0
+random_310,STEM::Earth Science & Environment,0,2,0.0,,,,
+random_310,STEM::Space & Astronomy,0,0,,,,,
+random_310,STEM::Technology & Engineering,31,50,0.6,0.967742,0.740741,0.622207,0.840909
+random_310,Places,135,141,0.929078,0.97037,0.949275,0.920635,0.97318
+random_310,"Places::Architecture, Monuments & Built Environment",92,103,0.864078,0.967391,0.912821,0.868687,0.951223
+random_310,Places::Landscapes & Nature Scenes,26,38,0.684211,1.0,0.8125,0.693878,0.909091
+random_310,Places::Maps,18,21,0.857143,1.0,0.923077,0.8125,1.0
+random_310,Society & Culture,148,162,0.82716,0.905405,0.864516,0.821918,0.903031
+random_310,Society & Culture::People,51,66,0.712121,0.921569,0.803419,0.719293,0.87619
+random_310,Society & Culture::Politics & Government,6,17,0.235294,0.666667,0.347826,0.086957,0.583333
+random_310,Society & Culture::Sports,8,8,1.0,1.0,1.0,1.0,1.0
+random_310,Society & Culture::History,57,62,0.677419,0.736842,0.705882,0.601626,0.793111
+random_310,Society & Culture::Visual Arts,16,32,0.46875,0.9375,0.625,0.444444,0.766667
+random_310,Society & Culture::Entertainment,6,7,0.571429,0.666667,0.615385,0.2,0.888889
+random_310,Society & Culture::Music,6,6,0.833333,0.833333,0.833333,0.5,1.0
+random_310,Society & Culture::Food & Drink,1,0,,0.0,0.0,0.0,0.0
+random_310,Society & Culture::Religion & Mythology,12,16,0.75,1.0,0.857143,0.666667,0.97561
+random_310,Logos & Symbols,21,17,0.882353,0.714286,0.789474,0.618956,0.912281
+combined_425,STEM,122,164,0.737805,0.991803,0.846154,0.8,0.888061
+combined_425,STEM::Mathematics & Physics,8,17,0.411765,0.875,0.56,0.285714,0.769231
+combined_425,STEM::Chemistry,13,13,0.769231,0.769231,0.769231,0.54528,0.923171
+combined_425,STEM::Biology & Health,9,17,0.529412,1.0,0.692308,0.444444,0.869565
+combined_425,STEM::Animals,15,16,0.875,0.933333,0.903226,0.769231,1.0
+combined_425,STEM::Plants,15,18,0.722222,0.866667,0.787879,0.6,0.926829
+combined_425,STEM::Earth Science & Environment,11,17,0.529412,0.818182,0.642857,0.384615,0.827586
+combined_425,STEM::Space & Astronomy,14,18,0.722222,0.928571,0.8125,0.628571,0.941176
+combined_425,STEM::Technology & Engineering,33,63,0.507937,0.969697,0.666667,0.548376,0.769231
+combined_425,Places,142,159,0.867925,0.971831,0.916944,0.882353,0.94702
+combined_425,"Places::Architecture, Monuments & Built Environment",92,104,0.855769,0.967391,0.908163,0.860104,0.94738
+combined_425,Places::Landscapes & Nature Scenes,27,44,0.613636,1.0,0.760563,0.636337,0.861552
+combined_425,Places::Maps,23,32,0.71875,1.0,0.836364,0.714286,0.933333
+combined_425,Society & Culture,199,222,0.815315,0.909548,0.859857,0.821514,0.893617
+combined_425,Society & Culture::People,60,89,0.629213,0.933333,0.751678,0.666667,0.824338
+combined_425,Society & Culture::Politics & Government,9,21,0.285714,0.666667,0.4,0.16,0.606061
+combined_425,Society & Culture::Sports,13,12,1.0,0.923077,0.96,0.857143,1.0
+combined_425,Society & Culture::History,62,66,0.666667,0.709677,0.6875,0.586207,0.773723
+combined_425,Society & Culture::Visual Arts,27,40,0.5,0.740741,0.597015,0.444444,0.727273
+combined_425,Society & Culture::Entertainment,6,9,0.444444,0.666667,0.533333,0.181818,0.8
+combined_425,Society & Culture::Music,16,16,0.9375,0.9375,0.9375,0.823529,1.0
+combined_425,Society & Culture::Food & Drink,14,13,0.923077,0.857143,0.888889,0.727273,1.0
+combined_425,Society & Culture::Religion & Mythology,13,18,0.666667,0.923077,0.774194,0.571429,0.916667
+combined_425,Logos & Symbols,21,19,0.789474,0.714286,0.75,0.571429,0.888889

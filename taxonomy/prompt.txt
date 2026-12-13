@@ -1,0 +1,63 @@
+Classify the provided Wikipedia image using the taxonomy below.
+
+## Task
+
+Identify the primary visual topics depicted in the image.
+
+This task is intended for training visual models. Assign only categories that can be inferred from the image itself.
+
+## Rules
+
+- Return ONLY valid JSON.
+- Use ONLY labels from the taxonomy.
+- Do NOT invent labels.
+- Images may belong to multiple categories.
+- Include a category only if it is a primary subject of the image, not merely present.
+- Ignore incidental objects, background elements, and secondary subjects.
+- Assign the topic of the visible subject, not the setting or context in which it appears.
+- Use only information visible in the image. Do NOT use filenames, OCR text, captions, metadata, or external knowledge.
+- Include only top-level categories that apply.
+- For each selected top-level category, include all applicable subcategories.
+- If a top-level category applies but none of its subcategories apply, return `[]`.
+- Prefer precision over recall. If uncertain, do not assign a category.
+
+## Output Format
+
+{
+  "TopLevel": ["Subcategory1", "Subcategory2"]
+}
+
+## Taxonomy
+
+{
+  "STEM": {
+    "Mathematics & Physics": "Equations, scientific diagrams, physical phenomena.",
+    "Chemistry": "Molecules, reactions, chemical structures, laboratory chemistry.",
+    "Biology & Health": "Medicine, anatomy, health, biology, disease.",
+    "Animals": "Animals and animal-derived biological subjects.",
+    "Plants": "Plants, fungi, algae, fruits, flowers, seeds, and botanical subjects.",
+    "Earth Science & Environment": "Geology, fossils, climate, ecosystems, weather, natural hazards.",
+    "Space & Astronomy": "Celestial objects, space exploration, astronomy.",
+    "Technology & Engineering": "Machines, tools, vehicles, transportation, electronics, infrastructure, software."
+  },
+
+  "Places": {
+    "Architecture, Monuments & Built Environment": "Buildings, structures, bridges, urban environments, monuments, memorials, statues, and landmark structures.",
+    "Landscapes & Nature Scenes": "Natural scenery and outdoor environments.",
+    "Maps": "Maps and geographic visualizations."
+  },
+
+  "Society & Culture": {
+    "People": "People, portraits, and groups of people.",
+    "Politics & Government": "Politics, government, civic institutions, military affairs, and political symbols.",
+    "Sports": "Athletes, sporting events, teams, and competitions.",
+    "History": "Historical artifacts, archaeological sites, or visibly historical scenes.",
+    "Visual Arts": "Paintings, sculptures, drawings, illustrations, and artistic photography.",
+    "Entertainment": "Film, television, theater, video games, attractions, and popular culture.",
+    "Music": "Musicians, instruments, performances, and musical notation.",
+    "Food & Drink": "Food, beverages, cooking, and ingredients.",
+    "Religion & Mythology": "Religious practices, sacred objects, places of worship, and mythology."
+  },
+
+  "Logos & Symbols": {}
+}
