@@ -90,6 +90,16 @@ print(result["predicted_labels"])
 
 The classifier first applies the [threshold](model/thresholds.json) for each topic. It then adds the root of every predicted leaf. For example, selecting `Places::Maps` also selects `Places`, even if its score is below threshold. A root can appear on its own. The probabilities are the original model scores.
 
+### Extract image embeddings
+
+To compare images by visual similarity or group them into clusters, add `--embeddings` when classifying them.
+
+```bash
+python predict.py --embeddings photo.jpg map.png > embeddings.jsonl
+```
+
+Each line includes the usual predictions and an `embedding` field with 1,152 numbers. This is the unnormalized vector from the frozen SigLIP 2 encoder, just before WISTA's classification layer. In Python, use `model.predict(images, embeddings=True)` to get the same field. You need the source images to extract embeddings. The predictions table does not include vectors.
+
 ## Evaluation
 
 On 310 randomly sampled images labeled by independent annotators, WISTA achieved the following scores.

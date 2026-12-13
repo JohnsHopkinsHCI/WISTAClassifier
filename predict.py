@@ -50,22 +50,28 @@ class Wista(torch.nn.Module):
         self.eval()
 
     @torch.inference_mode()
-    def predict(self, images):
-        """Return independent predictions for a batch of Pillow images."""
+    def predict(self, images, *, embeddings=False):
+        """Predict topics and optionally return the raw pooled SigLIP 2 vectors."""
         inputs = [im if im.mode == "RGB" else im.convert("RGBA").convert("RGB")
                   for im in images]
         pixels = self.processor(images=inputs, return_tensors="pt").pixel_values
         features = self.backbone(pixel_values=pixels.to(self.classifier.weight.device))
         rows = self.classifier(features.pooler_output).sigmoid().cpu().tolist()
-        for row in rows:
+        vectors = features.pooler_output.cpu().tolist() if embeddings else None
+        for i, row in enumerate(rows):
             scores = dict(zip(self.labels, row))
             labels = classify(scores, self.thresholds, self.labels)
-            yield {"predicted_labels": labels, "probabilities": scores}
+            result = {"predicted_labels": labels, "probabilities": scores}
+            if vectors is not None:
+                result["embedding"] = vectors[i]
+            yield result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("images", nargs="+", type=Path)
+    parser.add_argument("--embeddings", action="store_true",
+                        help="Include the pooled SigLIP 2 vector in each JSON record")
     parser.add_argument("--device", choices=["cpu", "cuda", "mps"], default="cpu")
     parser.add_argument("--batch-size", type=int, default=8)
     args = parser.parse_args()
@@ -78,7 +84,7 @@ def main():
         for path in paths:
             with Image.open(path) as source:
                 images.append(source.copy())
-        for path, result in zip(paths, model.predict(images)):
+        for path, result in zip(paths, model.predict(images, embeddings=args.embeddings)):
             print(json.dumps({"image": str(path), **result}, ensure_ascii=False))
 
 
