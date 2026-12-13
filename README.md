@@ -91,4 +91,21 @@ The article index includes all eligible links, even when a file has no predictio
 
 Original taxonomy and annotation tables, including predictions, are [CC BY 4.0](DATA_LICENSE.md). Code and documentation are [MIT](LICENSE). The classifier uses [SigLIP 2](model/NOTICE.md) under Apache 2.0. Source images are not redistributed. Follow the license and attribution terms on each file page.
 
-When using WISTA, cite *WISTA: A Visual Topic Taxonomy, Classifier, and Dataset for Multilingual Wikipedia* by Zike Hu, Francesco Salvi, Matheus Bernat, and Tiziano Piccardi. Record the release tag with your results. Report corrections through [GitHub Issues](https://github.com/JohnsHopkinsHCI/WISTAClassifier/issues) with the version and relevant file or label.
+Report corrections through [GitHub Issues](https://github.com/JohnsHopkinsHCI/WISTAClassifier/issues) with the version and relevant file or label.
+
+---
+
+## Citation
+
+If you use WISTA, please cite the resource and report the release tag you used.
+
+**WISTA taxonomy, classifier, and dataset**
+
+```bibtex
+@misc{hu2026wista,
+  author = {Hu, Zike and Salvi, Francesco and Bernat, Matheus and Piccardi, Tiziano},
+  title = {{WISTA}: A Visual Topic Taxonomy, Classifier, and Dataset for Multilingual {Wikipedia}},
+  year = {2026},
+  url = {https://github.com/JohnsHopkinsHCI/WISTAClassifier}
+}
+```
